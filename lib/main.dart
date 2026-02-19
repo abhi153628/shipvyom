@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shipvyom/presentation/screens/home_page.dart';
+import 'package:shipvyom/presentation/screens/splash_screen.dart';
 import 'data/repositories/trip_repository.dart';
 import 'data/services/api_service.dart';
 import 'presentation/providers/tracking_provider.dart';
@@ -41,7 +42,7 @@ class MyApp extends StatelessWidget {
             elevation: 0,
           ),
         ),
-        home: const HomeScreen(),
+        home: const SplashScreen(),
         debugShowCheckedModeBanner: false,
       ),
     );

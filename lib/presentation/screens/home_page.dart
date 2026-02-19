@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shipvyom/data/core/color.dart';
 import 'package:shipvyom/presentation/widgets/section_head.dart';
@@ -54,13 +55,19 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<OrderCardModel> _orders = [
     OrderCardModel(
       trackingId: 'RU 93474764',
-      location: 'Liverpool, UK',
+      location: 'Gateway of India , Mumbai',
       status: OrderStatus.accepted,
       isBox: true,
     ),
     OrderCardModel(
       trackingId: 'RU 98474732',
-      location: 'Manchester, UK',
+      location: 'Marine Drive:, Mumbai',
+      status: OrderStatus.pending,
+      isBox: false,
+    ),
+    OrderCardModel(
+      trackingId: 'RU 98574732',
+      location: 'Rajabai Clock Tower, Mumbai',
       status: OrderStatus.pending,
       isBox: false,
     ),
@@ -68,6 +75,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark, // dark icons on light map
+      ),
+    );
     final mediaQuery = MediaQuery.of(context);
     final horizontalPad = mediaQuery.size.width * 0.05;
 
@@ -171,7 +184,7 @@ class _AppBar extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          'Manchester United, UK',
+          'Marine Drive , Mumbai',
           style: GoogleFonts.inter(
             fontSize: 15,
             fontWeight: FontWeight.w700,
